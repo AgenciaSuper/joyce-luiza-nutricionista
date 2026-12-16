@@ -237,14 +237,25 @@ a { color: inherit; }
   .crn { margin-top: calc(170 * var(--u)); }
 }
 
+/* Abertura: o isotipo se desenha sobre o marrom e a página aparece */
+.abertura { display: none; }
+
 /* Entradas */
 @media (prefers-reduced-motion: no-preference) {
+  :root { --abertura: 1.5s; }
+  .abertura { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--marrom); animation: some .55s ease var(--abertura) both; }
+  .abertura svg { height: clamp(170px, 32vh, 280px); overflow: visible; animation: cresce 2.1s var(--curva) both; }
+  .abertura path { fill: var(--pessego); stroke: var(--pessego); stroke-width: 2.5; stroke-dasharray: 1; animation: traca 1.15s ease-in-out both, preenche .45s ease .8s both; }
+  @keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes preenche { from { fill-opacity: 0; } to { stroke-width: 0; } }
+  @keyframes cresce { from { scale: .94; } to { scale: 1.04; } }
+  @keyframes some { to { opacity: 0; visibility: hidden; } }
   .js [data-entra] { opacity: 0; translate: 0 22px; transition: opacity .7s var(--curva) var(--atraso, 0s), translate .7s var(--curva) var(--atraso, 0s), transform .3s var(--curva), box-shadow .3s var(--curva); }
   .js [data-entra].entrou { opacity: 1; translate: 0 0; }
-  .marca { animation: abre .7s var(--curva) both; }
-  .l + .l .marca { animation-delay: .12s; }
-  .hero__sub, .hero .btn, .crn { animation: sobe .7s var(--curva) .2s both; }
-  .selo { animation: surge .6s var(--curva) .5s both; }
+  .marca { animation: abre .7s var(--curva) calc(var(--abertura) + .1s) both; }
+  .l + .l .marca { animation-delay: calc(var(--abertura) + .22s); }
+  .hero__sub, .hero .btn, .crn { animation: sobe .7s var(--curva) calc(var(--abertura) + .3s) both; }
+  .selo { animation: surge .6s var(--curva) calc(var(--abertura) + .5s) both; }
   @keyframes abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
   @keyframes sobe { from { opacity: 0; translate: 0 16px; } }
   @keyframes surge { from { opacity: 0; } }
