@@ -1,0 +1,7 @@
+# Arquivos de trabalho: ficam só no computador
+*.psd
+*.psb
+copy-site.md
+PROMPT-CLAUDE-CODE.md
+.claude/
+desktop.ini
