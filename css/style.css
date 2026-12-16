@@ -1,0 +1,128 @@
+/* Joyce Luiza Nutricionista
+   --u equivale a 1px do PSD (1920px de largura). No desktop tudo escala por ela. */
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-extralight.woff2) format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-light-oblique.woff2) format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Aphrodite; src: url(../assets/fonts/aphrodite.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --marrom: #805A41;
+  --pessego: #FFDFCA;
+  --taupe: #977F6E;
+  --branco: #fff;
+  --u: calc(min(100vw, 1920px) / 1920);
+  --margem: max(20px, calc(161 * var(--u)));
+  --topo: calc(176 * var(--u));
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(138 * var(--u)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Altone, "Segoe UI", Arial, sans-serif; color: var(--marrom); background: var(--branco); -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2 { font-weight: 400; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.sprite { position: absolute; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px 18px; background: var(--branco); color: var(--marrom); }
+.skip:focus { top: 12px; }
+.inclinado { font-family: Aphrodite, Altone, serif; font-style: italic; }
+.miolo { width: min(100% - 40px, 1010px); margin-inline: auto; }
+
+/* Botão: placa pêssego com fio interno */
+.btn {
+  --h: max(58px, calc(91 * var(--u)));
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .52em;
+  min-height: var(--h); padding: 0 calc(var(--h) * .27); border-radius: calc(var(--h) * .31);
+  background: var(--pessego); color: var(--marrom); text-decoration: none; white-space: nowrap;
+  font-size: max(17px, calc(24.6 * var(--u))); letter-spacing: -.04em;
+  transition: transform .3s var(--curva), box-shadow .3s var(--curva);
+}
+.btn::before { content: ""; position: absolute; inset: calc(var(--h) * .095); border: 1px solid currentColor; border-radius: calc(var(--h) * .25); transition: inset .3s var(--curva); }
+.btn svg { width: 1em; height: 1em; flex: none; transition: transform .3s var(--curva); }
+.btn--p { --h: max(46px, calc(61 * var(--u))); font-size: max(15px, calc(16.4 * var(--u))); }
+.btn:active { transform: scale(.98); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(60 35 20 / .28); }
+  .btn:hover::before { inset: calc(var(--h) * .065); }
+  .btn:hover svg { transform: translate(3px, -3px); }
+}
+
+/* Topo */
+.topo { position: sticky; top: calc(-38 * var(--u)); z-index: 10; background: var(--marrom); color: var(--branco); }
+.topo__in { position: relative; display: flex; align-items: center; justify-content: space-between; width: min(100%, 1920px); height: var(--topo); margin-inline: auto; padding: calc(18 * var(--u)) calc(145 * var(--u)) 0 calc(174 * var(--u)); }
+.logo img { width: max(124px, calc(182 * var(--u))); }
+.menu { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(34 * var(--u)); font-weight: 200; font-size: max(16px, calc(20.5 * var(--u))); letter-spacing: .08em; }
+.menu a { position: relative; padding: 10px 0; text-decoration: none; }
+.menu a::after { content: ""; position: absolute; inset: auto 0 5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--curva); }
+.menu a:hover::after, .menu a[aria-current]::after { transform: scaleX(1); }
+.sanduiche { display: none; }
+
+/* Tablet e celular */
+@media (max-width: 899px) {
+  :root { --topo: 76px; }
+  html { scroll-padding-top: 76px; }
+  .topo { top: 0; }
+  .topo__in { gap: 12px; padding: 0 20px; }
+  .logo { margin-right: auto; }
+  .logo img { width: 104px; }
+  .so-largo { display: none; }
+  .btn--p { --h: 46px; }
+  .sanduiche { display: grid; place-content: center; gap: 8px; width: 46px; height: 46px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .sanduiche i { width: 26px; height: 1.5px; background: currentColor; transition: transform .3s var(--curva); }
+  .sanduiche[aria-expanded="true"] i:first-child { transform: translateY(4.75px) rotate(45deg); }
+  .sanduiche[aria-expanded="true"] i:last-child { transform: translateY(-4.75px) rotate(-45deg); }
+  .menu { left: 0; right: 0; top: 100%; transform: none; flex-direction: column; gap: 0; padding: 4px 20px 20px; background: var(--marrom); font-size: 20px; }
+  .menu a { padding: 14px 0; border-top: 1px solid rgb(255 223 202 / .25); }
+  .menu a::after { display: none; }
+  .js .menu { visibility: hidden; opacity: 0; translate: 0 -8px; transition: opacity .25s, translate .25s, visibility .25s; }
+  .js .menu.aberto { visibility: visible; opacity: 1; translate: 0 0; }
+  html:not(.js) .menu { position: static; flex-direction: row; gap: 14px; padding: 0; font-size: 16px; }
+  html:not(.js) .sanduiche { display: none; }
+
+  /* aqui --t é 1px do título do PSD */
+  .hero { --t: min(calc((100vw - 40px) / 717), .8px); background-image: linear-gradient(rgb(96 64 42 / .5), rgb(96 64 42 / .5) 40%, rgb(96 64 42 / 0) 70%), url(../assets/img/hero-fundo-960.webp); }
+  .hero__in { display: flex; flex-direction: column; align-items: center; height: auto; padding-top: 44px; }
+  .hero__texto { position: static; width: min(100% - 40px, 640px); }
+  .hero h1 { font-size: calc(82 * var(--t)); }
+  .hero .l, .hero .l:nth-child(2) { height: auto; line-height: calc(88 * var(--t)); margin-bottom: calc(6 * var(--t)); white-space: normal; }
+  .hero .l3 { margin-top: 0; padding-left: 0; }
+  .junto { margin-left: 0; }
+  .marca { height: calc(86 * var(--t)); line-height: calc(86 * var(--t)); padding: 0 calc(24 * var(--t)) 0 calc(22 * var(--t)); font-size: calc(90 * var(--t)); white-space: nowrap; }
+  .hero__sub { margin: 24px 0 0 4px; padding: 6px 0 6px 18px; font-size: clamp(16px, 2.6vw, 20px); line-height: 1.4; }
+  .hero .btn { margin-top: 28px; }
+  .crn { margin: 24px 0 0; font-size: 15px; }
+  .palco { position: relative; left: auto; width: min(124vw, 753px); margin: 20px 0 0; translate: -2.8% 0; }
+  .selo { left: 50%; top: auto; width: max-content; bottom: 5%; translate: -47% 0; gap: 10px; padding: 7px 22px 7px 8px; }
+
+  .cards { --c: 264px; grid-template-columns: repeat(2, minmax(0, 320px)); width: 100%; justify-content: center; }
+}
+@media (max-width: 599px) {
+  .cards { grid-template-columns: minmax(0, 420px); gap: 16px; }
+  .cards li { min-height: 0; padding-right: 24px; padding-bottom: 28px; }
+  .duvidas details p { padding-right: 12px; }
+}
+/* Desktop estreito: textos no mínimo legível ocupam mais que no PSD */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .crn { margin-top: calc(170 * var(--u)); }
+}
+
+/* Entradas */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-entra] { opacity: 0; translate: 0 22px; transition: opacity .7s var(--curva) var(--atraso, 0s), translate .7s var(--curva) var(--atraso, 0s), transform .3s var(--curva), box-shadow .3s var(--curva); }
+  .js [data-entra].entrou { opacity: 1; translate: 0 0; }
+  .marca { animation: abre .7s var(--curva) both; }
+  .l + .l .marca { animation-delay: .12s; }
+  .hero__sub, .hero .btn, .crn { animation: sobe .7s var(--curva) .2s both; }
+  .selo { animation: surge .6s var(--curva) .5s both; }
+  @keyframes abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+  @keyframes sobe { from { opacity: 0; translate: 0 16px; } }
+  @keyframes surge { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::details-content { transition: none !important; animation: none !important; }
+}
