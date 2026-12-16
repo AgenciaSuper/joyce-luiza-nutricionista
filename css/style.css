@@ -152,7 +152,7 @@ a { color: inherit; }
 
 .agendar { background: var(--marrom); color: var(--branco); text-align: center; }
 .agendar .miolo > p { max-width: 34em; margin-inline: auto; text-wrap: balance; }
-.agendar .btn { margin-block: 1.6em; line-height: 1; }
+.agendar .btn { margin-top: 1.6em; line-height: 1; }
 .rodape { padding-top: 52px; background: var(--marrom); color: var(--branco); border-top: 1px solid rgb(255 223 202 / .35); font-size: 15px; line-height: 1.6; }
 .rodape__colunas { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
 .rodape__nome { margin-bottom: 8px; font-size: 44px; line-height: 1; letter-spacing: -.02em; }
@@ -168,6 +168,10 @@ a { color: inherit; }
   .contato:hover b { color: inherit; }
   .contato:hover svg { stroke: currentColor; }
 }
+.rodape__links .contato { background: var(--pessego); color: var(--marrom); }
+.rodape__links .contato b { color: inherit; }
+.rodape__links .contato svg { stroke: currentColor; }
+@media (hover: hover) { .rodape__links .contato:hover { box-shadow: 0 10px 24px rgb(60 35 20 / .28); } }
 .rodape .aviso { max-width: 46em; margin: 44px auto 32px; font-size: 14px; font-style: italic; font-weight: 300; color: var(--pessego); text-align: center; text-wrap: balance; }
 .credito { padding: 10px 20px; background: var(--pessego); color: var(--marrom); font-size: 14px; text-align: center; text-wrap: balance; }
 .credito a { display: inline-block; padding: 4px 0; text-underline-offset: 3px; }
