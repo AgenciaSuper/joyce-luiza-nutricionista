@@ -105,6 +105,32 @@ a { color: inherit; }
 .porque__passos span { white-space: nowrap; }
 .porque .btn { margin-top: max(36px, calc(48 * var(--u))); }
 
+/* 3 a 5: base provisória, aguardando o PSD */
+.sobre, .duvidas, .agendar { padding-block: clamp(72px, 9vw, 150px); font-size: clamp(18px, calc(26 * var(--u)), 24px); line-height: 1.5; }
+.sobre h2, .duvidas h2, .agendar h2 { font-size: clamp(34px, calc(60 * var(--u)), 60px); line-height: 1.12; margin-bottom: .7em; }
+.sobre { background: var(--pessego); }
+.sobre p + p, .sobre ul { margin-top: 1.2em; }
+.sobre .destaque { font-size: 1.35em; line-height: 1.25; letter-spacing: -.03em; }
+.sobre li { padding: .8em 0; border-top: 1px solid var(--taupe); }
+
+.duvidas details { interpolate-size: allow-keywords; border-bottom: 1px solid var(--taupe); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 1.1em 0; cursor: pointer; list-style: none; font-size: 1.1em; line-height: 1.25; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform .35s var(--curva); }
+.duvidas details[open] summary::after { transform: rotate(135deg); }
+.duvidas details p { padding: 0 48px 1.4em 0; }
+.duvidas details::details-content { height: 0; overflow: clip; transition: height .35s var(--curva), content-visibility .35s allow-discrete; }
+.duvidas details[open]::details-content { height: auto; }
+
+.agendar { background: var(--marrom); color: var(--branco); text-align: center; }
+.agendar .miolo > p { max-width: 34em; margin-inline: auto; text-wrap: balance; }
+.agendar .btn { margin-block: 1.6em; line-height: 1; }
+.rodape { padding-block: 44px; background: var(--marrom); color: var(--branco); border-top: 1px solid rgb(255 223 202 / .35); font-size: 16px; line-height: 1.6; text-align: center; text-wrap: balance; }
+.rodape address { font-style: normal; }
+.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
+.rodape__links a { padding: 10px 0; text-underline-offset: 4px; }
+.rodape .aviso { max-width: 46em; margin: 14px auto 0; font-size: 15px; color: var(--pessego); }
+
 /* Tablet e celular */
 @media (max-width: 899px) {
   :root { --topo: 76px; }
