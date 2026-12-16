@@ -244,8 +244,8 @@ a { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   :root { --abertura: 1.5s; }
   .abertura { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--marrom); animation: some .55s ease var(--abertura) both; }
-  .abertura svg { height: clamp(170px, 32vh, 280px); overflow: visible; animation: cresce 2.1s var(--curva) both; }
-  .abertura path { fill: var(--pessego); stroke: var(--pessego); stroke-width: 2.5; stroke-dasharray: 1; animation: traca 1.15s ease-in-out both, preenche .45s ease .8s both; }
+  .abertura svg { height: clamp(96px, 16vh, 140px); overflow: visible; animation: cresce 2.1s var(--curva) both; }
+  .abertura path { fill: var(--pessego); stroke: var(--pessego); stroke-width: 4; stroke-dasharray: 1; animation: traca 1.15s ease-in-out both, preenche .45s ease .8s both; }
   @keyframes traca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes preenche { from { fill-opacity: 0; } to { stroke-width: 0; } }
   @keyframes cresce { from { scale: .94; } to { scale: 1.04; } }
