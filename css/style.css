@@ -83,7 +83,8 @@ a { color: inherit; }
 
 /* Palco: foto, traço do isotipo e selo nas mesmas proporções do PSD */
 .palco { position: absolute; right: calc(20 * var(--px)); bottom: 0; width: calc(1230 * var(--u)); aspect-ratio: 1230 / 1102; }
-.palco__iso { position: absolute; inset: 0; width: 100%; max-width: none; }
+/* o isotipo é maior que a seção: some em degradê em cima e embaixo em vez de cortar */
+.palco__iso { position: absolute; inset: 0; width: 100%; max-width: none; -webkit-mask-image: linear-gradient(transparent 3%, #000 45%, #000 62%, transparent 97%); mask-image: linear-gradient(transparent 3%, #000 45%, #000 62%, transparent 97%); }
 .palco__foto { position: absolute; left: 15.61%; top: .91%; width: 74.31%; max-width: none; }
 .selo { position: absolute; left: 11.16%; top: 70.91%; display: flex; align-items: center; gap: calc(13 * var(--u)); min-height: calc(88 * var(--u)); padding: calc(8.5 * var(--u)) calc(34 * var(--u)) calc(8.5 * var(--u)) calc(10.5 * var(--u)); border-radius: 99px; background: var(--marrom); color: var(--branco); text-decoration: none; white-space: nowrap; transition: transform .3s var(--curva); }
 .selo > img { width: max(38px, calc(71 * var(--u))); border-radius: 50%; }
@@ -210,8 +211,6 @@ a { color: inherit; }
   .marca { height: calc(86 * var(--t)); line-height: calc(86 * var(--t)); padding: 0 calc(24 * var(--t)) 0 calc(22 * var(--t)); font-size: calc(90 * var(--t)); white-space: nowrap; }
   .hero__sub { margin: 20px 0 0 4px; padding: 6px 0 6px 18px; font-size: clamp(15px, 2.4vw, 18px); line-height: 1.4; }
   .hero .btn { margin-top: 24px; }
-  /* No celular o topo do isotipo fica à mostra: some em degradê em vez de cortar */
-  .palco__iso { -webkit-mask-image: linear-gradient(transparent 2%, #000 48%); mask-image: linear-gradient(transparent 2%, #000 48%); }
   .crn { margin: 20px 0 0; font-size: 14px; }
   .palco { position: relative; left: auto; width: min(106vw, 620px); margin: 16px 0 0; translate: -2.8% 0; }
   .selo { left: 50%; top: auto; width: max-content; bottom: 5%; translate: -47% 0; gap: 9px; padding: 6px 18px 6px 7px; }
