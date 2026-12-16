@@ -174,7 +174,8 @@ a { color: inherit; }
 @media (hover: hover) { .rodape__links .contato:hover { box-shadow: 0 10px 24px rgb(60 35 20 / .28); } }
 .rodape .aviso { max-width: 46em; margin: 44px auto 32px; font-size: 14px; font-style: italic; font-weight: 300; color: var(--pessego); text-align: center; text-wrap: balance; }
 .credito { padding: 10px 20px; background: var(--pessego); color: var(--marrom); font-size: 14px; text-align: center; text-wrap: balance; }
-.credito a { display: inline-block; padding: 4px 0; text-underline-offset: 3px; }
+.credito a { display: inline-block; padding: 4px 0; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (hover: hover) { .credito a:hover { text-decoration-thickness: 2px; } }
 
 /* Tablet e celular */
 @media (max-width: 899px) {
