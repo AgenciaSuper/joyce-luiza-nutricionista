@@ -153,19 +153,24 @@ a { color: inherit; }
 .agendar { background: var(--marrom); color: var(--branco); text-align: center; }
 .agendar .miolo > p { max-width: 34em; margin-inline: auto; text-wrap: balance; }
 .agendar .btn { margin-block: 1.6em; line-height: 1; }
-.rodape { padding-block: 36px; background: var(--marrom); color: var(--branco); border-top: 1px solid rgb(255 223 202 / .35); font-size: 15px; line-height: 1.6; text-align: center; text-wrap: balance; }
-.rodape address { font-style: normal; }
-.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0; }
-.rodape__links a { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 9px 20px 9px 16px; border: 1px solid var(--pessego); border-radius: 18px; text-align: left; text-decoration: none; line-height: 1.25; transition: background .3s, color .3s, transform .3s var(--curva); }
-.rodape__links svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--pessego); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
-.rodape__links b { display: block; font-weight: 400; font-size: 16px; color: var(--pessego); transition: color .3s; }
-.rodape__links span { font-size: 14px; }
+.rodape { padding-top: 52px; background: var(--marrom); color: var(--branco); border-top: 1px solid rgb(255 223 202 / .35); font-size: 15px; line-height: 1.6; }
+.rodape__colunas { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.rodape__nome { margin-bottom: 8px; font-size: 44px; line-height: 1; letter-spacing: -.02em; }
+.rodape address { font-style: normal; text-wrap: balance; }
+.rodape__local .contato { width: fit-content; margin-top: 20px; }
+.rodape__links { display: grid; gap: 12px; width: 300px; }
+.contato { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 9px 20px 9px 16px; border: 1px solid var(--pessego); border-radius: 18px; text-decoration: none; line-height: 1.25; transition: background .3s, color .3s, transform .3s var(--curva); }
+.contato svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--pessego); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.contato b { display: block; font-weight: 400; font-size: 16px; color: var(--pessego); transition: color .3s; }
+.contato span { font-size: 14px; }
 @media (hover: hover) {
-  .rodape__links a:hover { background: var(--pessego); color: var(--marrom); transform: translateY(-2px); }
-  .rodape__links a:hover b { color: inherit; }
-  .rodape__links a:hover svg { stroke: currentColor; }
+  .contato:hover { background: var(--pessego); color: var(--marrom); transform: translateY(-2px); }
+  .contato:hover b { color: inherit; }
+  .contato:hover svg { stroke: currentColor; }
 }
-.rodape .aviso { max-width: 46em; margin: 0 auto; font-size: 14px; font-style: italic; font-weight: 300; color: var(--pessego); }
+.rodape .aviso { max-width: 46em; margin: 44px auto 32px; font-size: 14px; font-style: italic; font-weight: 300; color: var(--pessego); text-align: center; text-wrap: balance; }
+.credito { padding: 10px 20px; background: var(--pessego); color: var(--marrom); font-size: 14px; text-align: center; text-wrap: balance; }
+.credito a { display: inline-block; padding: 4px 0; text-underline-offset: 3px; }
 
 /* Tablet e celular */
 @media (max-width: 899px) {
@@ -222,7 +227,10 @@ a { color: inherit; }
   .cards { grid-template-columns: minmax(0, 380px); gap: 14px; }
   .cards li { min-height: 0; padding-right: 24px; padding-bottom: 28px; }
   .duvidas details p { padding-right: 12px; }
-  .rodape__links { flex-direction: column; width: min(100%, 320px); margin-inline: auto; }
+  .rodape__colunas { flex-direction: column; align-items: stretch; gap: 12px; width: min(100%, 320px); margin-inline: auto; }
+  .rodape__local { text-align: center; }
+  .rodape__local .contato { width: auto; text-align: left; }
+  .rodape__links { width: auto; }
 }
 /* Desktop estreito: textos no mínimo legível ocupam mais que no PSD */
 @media (min-width: 900px) and (max-width: 1199px) {
