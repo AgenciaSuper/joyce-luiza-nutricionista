@@ -184,7 +184,7 @@ a { color: inherit; }
   .topo { top: 0; }
   .topo__in { gap: 12px; padding: 0 20px; }
   .logo { margin-right: auto; }
-  .logo img { width: 92px; }
+  .logo img { width: 104px; }
   .so-largo { display: none; }
   .btn--p { --h: 42px; }
   .sanduiche { display: grid; place-content: center; gap: 8px; width: 46px; height: 46px; margin-right: -10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -210,6 +210,8 @@ a { color: inherit; }
   .marca { height: calc(86 * var(--t)); line-height: calc(86 * var(--t)); padding: 0 calc(24 * var(--t)) 0 calc(22 * var(--t)); font-size: calc(90 * var(--t)); white-space: nowrap; }
   .hero__sub { margin: 20px 0 0 4px; padding: 6px 0 6px 18px; font-size: clamp(15px, 2.4vw, 18px); line-height: 1.4; }
   .hero .btn { margin-top: 24px; }
+  /* No celular o topo do isotipo fica à mostra: some em degradê em vez de cortar */
+  .palco__iso { -webkit-mask-image: linear-gradient(transparent 2%, #000 48%); mask-image: linear-gradient(transparent 2%, #000 48%); }
   .crn { margin: 20px 0 0; font-size: 14px; }
   .palco { position: relative; left: auto; width: min(106vw, 620px); margin: 16px 0 0; translate: -2.8% 0; }
   .selo { left: 50%; top: auto; width: max-content; bottom: 5%; translate: -47% 0; gap: 9px; padding: 6px 18px 6px 7px; }
