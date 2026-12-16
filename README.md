@@ -13,7 +13,7 @@ Landing page da nutricionista Joyce Luiza (CRN-6 51727/P), de Cubati-PB.
 
 HTML, CSS e JavaScript puros, sem etapa de build. Para ver localmente, sirva a pasta com qualquer servidor estático.
 
-No desktop, as medidas usam a variável `--u`, que equivale a 1 px do protótipo de 1920 px.
+No desktop, as medidas seguem o protótipo de 1920 px, reduzidas pela variável `--escala` (hoje `.8`) no início de `css/style.css`. Para aumentar ou diminuir o site, mude só esse valor.
 
 ## Situação das seções
 
