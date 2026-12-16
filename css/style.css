@@ -2,6 +2,8 @@
    --px equivale a 1px do PSD (1920px de largura).
    --u é a mesma medida reduzida por --escala: para aumentar ou diminuir o site, mude só --escala. */
 @font-face { font-family: Altone; src: url(../assets/fonts/altone-extralight.woff2) format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Altone; src: url(../assets/fonts/altone-medium-oblique.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
 @font-face { font-family: Altone; src: url(../assets/fonts/altone-light-oblique.woff2) format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
 @font-face { font-family: Altone; src: url(../assets/fonts/altone-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Altone; src: url(../assets/fonts/altone-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -102,41 +104,43 @@ a { color: inherit; }
 .cards svg { position: absolute; left: 8.6%; top: calc(var(--c) * .178); width: calc(var(--c) * .185); height: calc(var(--c) * .185); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--curva); }
 .cards p { font-size: max(16px, calc(25 * var(--u))); line-height: 1.22; letter-spacing: -.03em; }
 @media (hover: hover) { .cards li:hover svg { transform: translateY(-4px) scale(1.06); } }
-/* Carrossel: --d é a distância do card até o centro (definida no js). Sem js, os cards ficam em grade. */
+/* Carrossel: --d é a posição do card e --arrasto o deslocamento do dedo ou mouse (definidos no js).
+   --nitidos: quantos cards de cada lado do centro ficam sem desfoque. Sem js, os cards ficam em grade. */
 .porque { overflow-x: clip; }
 .carrossel { width: 100%; display: grid; justify-items: center; }
-.js .cards { --c: max(256px, calc(330 * var(--u))); grid-template-columns: 100%; width: var(--c); touch-action: pan-y; }
+.js .cards { --c: max(256px, calc(330 * var(--u))); --nitidos: 1; --arrasto: 0; grid-template-columns: 100%; width: var(--c); touch-action: pan-y; cursor: grab; user-select: none; }
 .js .cards li {
-  --d: 0; --p: max(var(--d), -1 * var(--d));
+  --d: 0; --pos: calc(var(--d) + var(--arrasto)); --p: max(0, max(var(--pos), -1 * var(--pos)) - var(--nitidos));
   grid-area: 1 / 1; width: var(--c); min-height: calc(var(--c) * 1.259); padding: calc(var(--c) * .4) calc(var(--c) * .08) calc(var(--c) * .09) calc(var(--c) * .094);
-  transform: translateX(calc(var(--d) * 104%)) scale(calc(1 - .09 * var(--p)));
-  filter: blur(calc(var(--p) * 2.5px)); opacity: calc(1 - .34 * var(--p)); cursor: pointer; user-select: none;
+  transform: translateX(calc(var(--pos) * 108%)) scale(calc(1 - .07 * var(--p)));
+  filter: blur(calc(var(--p) * 3.5px)); opacity: calc(1 - .5 * var(--p));
   transition: transform .8s var(--curva), filter .8s var(--curva), opacity .8s var(--curva);
 }
-.js .cards li[aria-hidden="false"] { cursor: auto; user-select: auto; }
-.carrossel__controles { display: flex; align-items: center; gap: 6px; margin-top: max(20px, calc(40 * var(--u))); }
-.carrossel__controles[hidden] { display: none; }
-.carrossel button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--pessego); cursor: pointer; transition: background .25s; }
-.carrossel button:hover { background: rgb(255 223 202 / .16); }
-.carrossel__controles svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.carrossel__pontos { display: flex; }
-.carrossel .carrossel__pontos button { width: 24px; height: 44px; border-radius: 12px; }
-.carrossel__pontos button::before { content: ""; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 8px; transition: width .35s var(--curva), background .35s; }
-.carrossel__pontos button[aria-current]::before { width: 20px; background: currentColor; }
-.i-play, .parado .i-pausa { display: none; }
-.parado .i-play { display: block; }
+.js .cards.arrastando { cursor: grabbing; }
+.js .cards.arrastando li { transition: none; }
+.carrossel__pontos { display: flex; margin-top: max(16px, calc(36 * var(--u))); }
+.carrossel__pontos button { display: grid; place-items: center; width: 26px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--pessego); cursor: pointer; }
+.carrossel__pontos button::before { content: ""; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 9px; transition: width .35s var(--curva), background .35s; }
+.carrossel__pontos button:hover::before { background: rgb(255 223 202 / .5); }
+.carrossel__pontos button[aria-current]::before { width: 22px; background: currentColor; }
 .porque__fecho { max-width: max(520px, calc(1030 * var(--u))); margin-top: max(40px, calc(112 * var(--u))); font-size: clamp(18px, calc(32 * var(--u)), 32px); line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
-.porque__passos { margin-top: 24px; font-weight: 600; font-size: clamp(15px, calc(24 * var(--u)), 24px); line-height: 1.5; color: var(--pessego); }
-.porque__passos span { white-space: nowrap; }
 .porque .btn { margin-top: max(28px, calc(48 * var(--u))); }
 
-/* 3 a 5: base provisória, aguardando o PSD */
-.sobre, .duvidas, .agendar { padding-block: clamp(60px, 7vw, 120px); font-size: clamp(16px, calc(26 * var(--u)), 20px); line-height: 1.5; }
-.sobre h2, .duvidas h2, .agendar h2 { font-size: clamp(30px, calc(60 * var(--u)), 60px); line-height: 1.12; margin-bottom: .7em; }
-.sobre { background: var(--pessego); }
-.sobre p + p, .sobre ul { margin-top: 1.2em; }
-.sobre .destaque { font-size: 1.35em; line-height: 1.25; letter-spacing: -.03em; }
-.sobre li { padding: .8em 0; border-top: 1px solid var(--taupe); }
+/* 3. Sobre. --s é 1px do PSD neste cartão, com piso para o texto continuar legível */
+.sobre { --s: max(var(--u), min(.6px, (100vw - 40px) / 1600)); padding: calc(204 * var(--s)) 0 calc(181 * var(--s)); background: var(--pessego); }
+.sobre__cartao { position: relative; width: calc(1527 * var(--s)); min-height: calc(969 * var(--s)); margin-inline: auto; padding: calc(116 * var(--s)) calc(50 * var(--s)) calc(60 * var(--s)) calc(811 * var(--s)); border-radius: calc(88 * var(--s)); background: var(--marrom) url(../assets/img/sobre-fundo.webp) 0 100% / calc(1527 * var(--s)) calc(969 * var(--s)) no-repeat; color: var(--branco); font-size: calc(28 * var(--s)); line-height: 1.2; letter-spacing: -.04em; }
+.sobre__foto { position: absolute; left: calc(-44 * var(--s)); bottom: 0; width: calc(976 * var(--s)); max-width: none; }
+.sobre h2 { margin-left: calc(-6 * var(--s)); font-size: calc(82 * var(--s)); line-height: calc(90 * var(--s)); }
+.sobre h2 span { display: block; margin-left: calc(6 * var(--s)); font: italic 400 calc(107 * var(--s)) / calc(100 * var(--s)) Aphrodite, Altone, serif; letter-spacing: -.02em; }
+.sobre__lema { max-width: 18em; text-wrap: balance; margin: calc(30 * var(--s)) 0 calc(34 * var(--s)); font-style: italic; font-weight: 500; font-size: calc(33.4 * var(--s)); }
+.sobre ul { margin-top: calc(42 * var(--s)); padding-left: calc(91 * var(--s)); font-weight: 300; }
+.sobre li { position: relative; }
+.sobre li::before { content: "•"; position: absolute; left: -.5em; }
+.sobre em { display: block; padding-left: calc(20 * var(--s)); font-size: .9em; }
+
+/* 4 e 5: base provisória, aguardando o PSD */
+.duvidas, .agendar { padding-block: clamp(60px, 7vw, 120px); font-size: clamp(16px, calc(26 * var(--u)), 20px); line-height: 1.5; }
+.duvidas h2, .agendar h2 { font-size: clamp(30px, calc(60 * var(--u)), 60px); line-height: 1.12; margin-bottom: .7em; }
 
 .duvidas details { interpolate-size: allow-keywords; border-bottom: 1px solid var(--taupe); }
 .duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 1.1em 0; cursor: pointer; list-style: none; font-size: 1.1em; line-height: 1.25; }
@@ -193,6 +197,19 @@ a { color: inherit; }
   .palco { position: relative; left: auto; width: min(106vw, 620px); margin: 16px 0 0; translate: -2.8% 0; }
   .selo { left: 50%; top: auto; width: max-content; bottom: 5%; translate: -47% 0; gap: 9px; padding: 6px 18px 6px 7px; }
 
+  .js .cards { --nitidos: 0; }
+  .sobre { padding: 84px 20px 60px; }
+  .sobre__cartao { display: flex; flex-direction: column; width: min(100%, 560px); min-height: 0; padding: 0 0 34px; border-radius: 36px; background: linear-gradient(#614A31, var(--marrom) 380px); font-size: 16px; line-height: 1.35; letter-spacing: -.02em; }
+  .sobre picture { display: block; position: relative; margin-top: -34px; overflow: hidden; }
+  .sobre picture::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--marrom)); }
+  .sobre__foto { position: static; width: min(100%, 440px); margin-inline: auto; }
+  .sobre__texto { position: relative; margin-top: -14px; padding: 0 24px; }
+  .sobre h2 { margin-left: 0; font-size: 34px; line-height: 1.1; }
+  .sobre h2 span { margin-left: 0; font-size: 45px; line-height: 1; }
+  .sobre__lema { max-width: none; margin: 16px 0; font-size: 18px; line-height: 1.25; }
+  .sobre ul { margin-top: 20px; padding-left: .8em; }
+  .sobre li + li { margin-top: 4px; }
+  .sobre em { padding-left: 0; }
   .cards { --c: 230px; grid-template-columns: repeat(2, minmax(0, 280px)); width: 100%; justify-content: center; }
 }
 @media (max-width: 599px) {

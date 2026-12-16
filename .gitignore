@@ -3,5 +3,6 @@
 *.psb
 copy-site.md
 PROMPT-CLAUDE-CODE.md
+previas/
 .claude/
 desktop.ini

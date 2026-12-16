@@ -37,17 +37,19 @@ const secao = new IntersectionObserver((itens) => {
 }, { rootMargin: '-50% 0px -50% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => secao.observe(s));
 
-// Carrossel: centro nítido, laterais desfocadas, troca automática
+// Carrossel: 3 cards nítidos (1 no celular), pontas desfocadas.
+// Passa sozinho, para com o mouse em cima e acompanha o arrasto.
 const carrossel = document.querySelector('.carrossel');
-const cards = [...carrossel.querySelectorAll('.cards li')];
-const controles = carrossel.querySelector('.carrossel__controles');
-const pausar = controles.querySelector('[data-acao="pausar"]');
+const trilho = carrossel.querySelector('.cards');
+const cards = [...trilho.children];
 const total = cards.length;
-const INTERVALO = 4500;
+const INTERVALO = 2500;
+const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const telaLarga = matchMedia('(min-width: 900px)');
 let atual = 0;
-let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let visivel = false;
 let mouseEmCima = false;
+let toque = null;
 let relogio;
 
 const pontos = cards.map((_, i) => {
@@ -57,10 +59,15 @@ const pontos = cards.map((_, i) => {
   ponto.addEventListener('click', () => vaiPara(i));
   return ponto;
 });
-controles.querySelector('.carrossel__pontos').append(...pontos);
-controles.hidden = false;
+carrossel.querySelector('.carrossel__pontos').append(...pontos);
+
+function poe(card, d) {
+  card.dataset.d = d;
+  card.style.setProperty('--d', d);
+}
 
 function posiciona(passo) {
+  const nitidos = telaLarga.matches ? 1 : 0;
   cards.forEach((card, i) => {
     const antes = Number(card.dataset.d);
     let d = (i - atual + total) % total;
@@ -69,21 +76,19 @@ function posiciona(passo) {
     // Quem dá a volta reaparece do outro lado sem cruzar a tela
     if (card.dataset.d !== undefined && Math.abs(d - antes) > total / 2) {
       card.style.transition = 'none';
-      card.style.setProperty('--d', antes + Math.sign(d - antes) * total);
+      poe(card, antes + Math.sign(d - antes) * total);
       card.offsetWidth;
       card.style.transition = '';
     }
-    card.dataset.d = d;
-    card.style.setProperty('--d', d);
-    card.setAttribute('aria-hidden', d !== 0);
+    poe(card, d);
+    card.setAttribute('aria-hidden', Math.abs(d) > nitidos);
     pontos[i].toggleAttribute('aria-current', d === 0);
   });
 }
 
 function agenda() {
   clearTimeout(relogio);
-  const focado = carrossel.querySelector(':focus-visible');
-  if (parado || !visivel || mouseEmCima || focado || document.hidden) return;
+  if (semMovimento || !visivel || mouseEmCima || toque || document.hidden || carrossel.querySelector(':focus-visible')) return;
   relogio = setTimeout(() => vaiPara(atual + 1), INTERVALO);
 }
 
@@ -94,38 +99,42 @@ function vaiPara(i) {
   agenda();
 }
 
-function atualizaPausa() {
-  carrossel.classList.toggle('parado', parado);
-  pausar.setAttribute('aria-label', parado ? 'Retomar troca automática' : 'Pausar troca automática');
-  carrossel.querySelector('.cards').setAttribute('aria-live', parado ? 'polite' : 'off');
-  agenda();
-}
-
-controles.querySelector('[data-acao="voltar"]').addEventListener('click', () => vaiPara(atual - 1));
-controles.querySelector('[data-acao="avancar"]').addEventListener('click', () => vaiPara(atual + 1));
-pausar.addEventListener('click', () => { parado = !parado; atualizaPausa(); });
-
 carrossel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { mouseEmCima = true; agenda(); } });
 carrossel.addEventListener('pointerleave', () => { mouseEmCima = false; agenda(); });
 carrossel.addEventListener('focusin', agenda);
 carrossel.addEventListener('focusout', () => setTimeout(agenda));
 document.addEventListener('visibilitychange', agenda);
+telaLarga.addEventListener('change', () => posiciona(0));
 new IntersectionObserver(([i]) => { visivel = i.isIntersecting; agenda(); }, { threshold: 0.4 }).observe(carrossel);
 
-// Arrastar ou tocar num card lateral
-let inicioX = null;
-carrossel.querySelector('.cards').addEventListener('pointerdown', (e) => { inicioX = e.clientX; });
-addEventListener('pointercancel', () => { inicioX = null; });
-addEventListener('pointerup', (e) => {
-  if (inicioX === null) return;
-  const distancia = e.clientX - inicioX;
-  inicioX = null;
-  if (Math.abs(distancia) > 40) vaiPara(atual - Math.sign(distancia));
-  else if (Math.abs(distancia) < 8) {
-    const d = Number(e.target.closest('.cards li')?.dataset.d ?? 0);
-    if (d) vaiPara(atual + d);
-  }
+// Arrasto com mouse ou dedo
+trilho.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  toque = { x: e.clientX, id: e.pointerId, largura: cards[0].offsetWidth * 1.08, arrasto: 0, alvo: e.target.closest('li') };
+  agenda();
 });
+addEventListener('pointermove', (e) => {
+  if (toque?.id !== e.pointerId) return;
+  const px = e.clientX - toque.x;
+  if (Math.abs(px) < 6 && !toque.arrasto) return;
+  toque.arrasto = Math.max(-1.2, Math.min(1.2, px / toque.largura));
+  trilho.classList.add('arrastando');
+  // O card escondido entra pelo lado para onde se puxa
+  const oculto = cards.find((c) => Math.abs(c.dataset.d) === total / 2);
+  if (oculto) poe(oculto, toque.arrasto > 0 ? -total / 2 : total / 2);
+  trilho.style.setProperty('--arrasto', toque.arrasto);
+});
+function solta(e) {
+  if (toque?.id !== e.pointerId) return;
+  const { arrasto, alvo } = toque;
+  toque = null;
+  trilho.classList.remove('arrastando');
+  trilho.style.setProperty('--arrasto', 0);
+  if (e.type === 'pointerup' && Math.abs(arrasto) > 0.12) vaiPara(atual - Math.sign(arrasto));
+  else if (e.type === 'pointerup' && !arrasto && alvo) vaiPara(atual + Number(alvo.dataset.d));
+  else agenda();
+}
+addEventListener('pointerup', solta);
+addEventListener('pointercancel', solta);
 
 posiciona(0);
-atualizaPausa();

@@ -8,7 +8,7 @@ Landing page da nutricionista Joyce Luiza (CRN-6 51727/P), de Cubati-PB.
 
 - `index.html`: conteúdo e SEO
 - `css/style.css`: estilos, separados por seção
-- `js/main.js`: menu do celular, animações de entrada e item ativo do menu
+- `js/main.js`: menu do celular, animações de entrada, item ativo do menu e carrossel
 - `assets/`: imagens, ícones e fontes
 
 HTML, CSS e JavaScript puros, sem etapa de build. Para ver localmente, sirva a pasta com qualquer servidor estático.
@@ -21,7 +21,7 @@ No desktop, as medidas seguem o protótipo de 1920 px, reduzidas pela variável 
 |---|---|
 | Início | Conforme o protótipo |
 | Talvez você esteja aqui porque… | Conforme o protótipo |
-| Sobre | Provisório |
+| Sobre | Conforme o protótipo |
 | Dúvidas frequentes | Provisório |
 | Agendar consulta | Provisório |
 
