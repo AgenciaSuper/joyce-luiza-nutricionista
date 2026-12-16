@@ -91,6 +91,20 @@ a { color: inherit; }
 .faixa { display: grid; place-items: center; min-height: calc(486 * var(--u)); padding: 72px 20px; background: var(--pessego); text-align: center; }
 .faixa p { max-width: max(660px, calc(1130 * var(--u))); font-size: clamp(22px, calc(42 * var(--u)), 42px); line-height: 1.19; letter-spacing: -.04em; text-wrap: balance; }
 
+/* 2. Talvez você esteja aqui porque… */
+.porque { display: flex; flex-direction: column; align-items: center; padding: max(72px, calc(135 * var(--u))) 20px max(80px, calc(179 * var(--u))); background: var(--marrom); color: var(--branco); text-align: center; }
+.porque h2 { font-size: clamp(34px, calc(60 * var(--u)), 60px); line-height: 1.1; letter-spacing: -.02em; }
+.cards { --c: max(264px, calc(319 * var(--u))); display: grid; grid-template-columns: repeat(3, var(--c)); gap: max(20px, calc(26 * var(--u))); margin-top: max(44px, calc(92 * var(--u))); color: var(--marrom); text-align: left; }
+.cards li { position: relative; min-height: calc(var(--c) * 1.259); padding: calc(var(--c) * .4) calc(var(--c) * .08) calc(var(--c) * .09) calc(var(--c) * .094); border-radius: calc(var(--c) * .144); background: var(--pessego); }
+.cards li::before { content: ""; position: absolute; left: 9.2%; top: calc(var(--c) * .053); width: 80.2%; height: calc(var(--c) * .072); border-radius: 99px; background: var(--marrom); }
+.cards svg { position: absolute; left: 8.6%; top: calc(var(--c) * .178); width: calc(var(--c) * .185); height: calc(var(--c) * .185); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--curva); }
+.cards p { font-size: max(19px, calc(25 * var(--u))); line-height: 1.22; letter-spacing: -.03em; }
+@media (hover: hover) { .cards li:hover svg { transform: translateY(-4px) scale(1.06); } }
+.porque__fecho { max-width: max(640px, calc(1030 * var(--u))); margin-top: max(48px, calc(112 * var(--u))); font-size: clamp(20px, calc(32 * var(--u)), 32px); line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.porque__passos { margin-top: 28px; font-weight: 600; font-size: clamp(17px, calc(24 * var(--u)), 24px); line-height: 1.5; color: var(--pessego); }
+.porque__passos span { white-space: nowrap; }
+.porque .btn { margin-top: max(36px, calc(48 * var(--u))); }
+
 /* Tablet e celular */
 @media (max-width: 899px) {
   :root { --topo: 76px; }
