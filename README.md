@@ -2,7 +2,7 @@
 
 Landing page da nutricionista Joyce Luiza (CRN-6 51727/P), de Cubati-PB.
 
-**Página:** https://agenciasuper.github.io/joyce-luiza-nutricionista/
+**Página:** https://joyceluizanutricionista.com.br/
 
 ## Estrutura
 
